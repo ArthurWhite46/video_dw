@@ -3,7 +3,7 @@
 โปรเจกต์ data warehouse ยอดขายวิดีโอเกม ใช้ dbt + DuckDB
 
 ## ที่มาของข้อมูล
-ไฟล์ Excel ข้อมูลยอดขายวิดีโอเกมปี 2016 (ระบุแหล่งที่มา/ลิงก์ตรงนี้)
+ไฟล์ข้อมูลยอดขายวิดีโอเกมปี 2016 จาก Kaggle: [Video Game Sales with Ratings](https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings) (ยอดขายจาก VGChartz และคะแนนจาก Metacritic)
 
 ## โครงสร้างโปรเจกต์
 - `load_data.py` โหลดข้อมูลดิบเข้า schema `raw`
@@ -14,14 +14,16 @@
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python load_data.py
-dbt debug
-dbt build
+python -m dbt.cli.main debug
+python -m dbt.cli.main build
 ```
 
-## Star schema
-(ใส่ภาพ schema จากโฟลเดอร์ screenshots ตรงนี้)
+## Lineage graph
+![Lineage graph](screenshots/lineage.png)
 
-## ตัวอย่างผลการวิเคราะห์
-(ใส่ภาพแดชบอร์ดหรือผล query)
+## ผลการทดสอบ
+dbt test ผ่านทั้งหมด 16 รายการ
+
+![dbt test](screenshots/dbt_test.png)
