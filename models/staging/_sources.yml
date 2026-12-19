@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: games
+      - name: platforms
+      - name: genres
+      - name: publishers
+      - name: developers
+      - name: ratings
+      - name: releases
+      - name: sales
+      - name: reviews
