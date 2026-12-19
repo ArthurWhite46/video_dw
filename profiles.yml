@@ -1,0 +1,6 @@
+video:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: video.duckdb
